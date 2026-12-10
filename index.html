@@ -216,12 +216,8 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
 /* ---------- smaller screens ---------- */
 @media (max-width: 1000px) { .vgrid { --cols: 2; } }
 @media (max-width: 900px) {
-  .scene { position: relative; inset: auto; height: clamp(190px, 52vw, 300px); margin-top: 4px; flex: none; }
-  .f-b, .f-c, .f-d { display: none; }
-  .f-a { left: 5%;  top: 40%; --w: 32vw; --r: -9deg; --d: 0; z-index: 2; }
-  .f-e { left: 50%; right: auto; top: 4%; margin-left: -27vw; --w: 54vw; --r: -2deg; --d: 0; }
-  .f-f { right: 5%; top: 46%; --w: 30vw; --r: 8deg; --d: 0; z-index: 2; }
-  .copy { padding: 20px 20px 96px; place-content: start center; }
+  .scene { display: none; }  /* no floating pictures for now */
+  .copy { padding: 28px 20px 96px; }
   .hero h1 { margin: 20px 0 18px; font-size: clamp(32px, 9.4vw, 60px); }
   .actions { margin-top: 30px; }
 }
@@ -238,7 +234,6 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
   .brand { gap: 10px; }
   .brand-logo { height: 36px; }
   .eyebrow { font-size: 12px; letter-spacing: .06em; padding: 8px 14px; }
-  .f-a, .f-f { --w: 36vw; }
   .box-foot { flex-direction: column; }
   .box-close { align-self: stretch; justify-content: center; }
 }
@@ -268,14 +263,8 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
     <div class="client"><span>Prepared for</span><img src="assets/etisalat/etisalat-logo.png" alt="etisalat"></div>
   </header>
 
-  <!-- floating pictures: swap any image by changing its file name -->
+  <!-- floating pictures removed for now (2026-12-10); put .float tiles back in here to bring them back -->
   <div class="scene" id="scene" aria-hidden="true">
-    <div class="float f-a"><span class="tile tile-art"><img src="assets/etisalat/wheel.webp" alt=""></span></div>
-    <div class="float f-b"><span class="tile tile-art"><img src="assets/etisalat/claw.webp" alt=""></span></div>
-    <div class="float f-c"><span class="tile tile-art"><img src="assets/etisalat/balloon.webp" alt=""></span></div>
-    <div class="float f-d"><span class="tile tile-art"><img src="assets/etisalat/controller.webp" alt=""></span></div>
-    <div class="float f-e"><span class="tile tile-art"><img src="assets/etisalat/scratch.webp" alt=""></span></div>
-    <div class="float f-f"><span class="tile tile-art"><img src="assets/etisalat/gift.webp" alt=""></span></div>
   </div>
 
   <div class="copy">
@@ -286,6 +275,7 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
       <a class="btn btn-main" id="games-link" href="#home" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 5.4l-.9 4.3a2.4 2.4 0 0 1-4.1 1.1L13.4 15h-2.8l-2.5 2.8a2.4 2.4 0 0 1-4.1-1.1l-.9-4.3A4.5 4.5 0 0 1 7.5 7Z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.6" r=".6" fill="currentColor"/><circle cx="17.2" cy="12.4" r=".6" fill="currentColor"/></svg>Explore game demos
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         <span class="sr-only">(opens in a new tab)</span></a>
+      <button class="btn btn-ghost" id="config-btn" type="button" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Game configuration</button>
       <a class="btn btn-ghost" href="#videos"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z" fill="currentColor"/></svg>Watch showcase videos</a>
     </div>
     <p class="hint">Play the demos. Explore new ideas. Find the right fit.</p>
@@ -333,14 +323,16 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
 // 1. Where the "Explore game demos" button goes: the public Game Library (no other client's logo or games).
 const GAMES_URL = 'https://whitelabelgames.talosmind.ai/';
 
-// 2. The videos, in the order they appear.
+// 2. The "Game configuration" button on the home page opens this video.
+const CONFIG_VIDEO = { file: 'game-configuration.mp4', poster: 'game-configuration.webp', fit: true, bg: '#EDE9FF',
+  title: 'Game configuration', kind: 'New tool',
+  text: 'Our new tool for adapting any game in the Library to each client, with their own graphics, logo, colours and prizes. Plus AI agents that create quizzes for you.',
+  points: ['Any Library game', 'Graphics per client', 'AI agents create quizzes'] };
+
+// 3. The showcase videos, in the order they appear.
 //    A video shows as "Coming soon" until its file exists in assets/video with exactly this name.
 //    fit: true = show the whole cover picture on the "bg" colour, instead of cropping it to fill.
 const VIDEOS = [
-  { file: 'game-configuration.mp4', poster: 'game-configuration.webp', fit: true, bg: '#EDE9FF',
-    title: 'Game configuration', kind: 'New tool',
-    text: 'Our new tool for adapting any game in the Library to each client, with their own graphics, logo, colours and prizes. Plus AI agents that create quizzes for you.',
-    points: ['Any Library game', 'Graphics per client', 'AI agents create quizzes'] },
   { file: 'carrotz-coffee-maker.mp4', poster: 'carrotz-coffee-maker.jpg',
     title: 'Coffee Maker', kind: 'Interactive ordering',
     text: 'Order a coffee interactively. Choose the blend, sugar, milk and extras, and watch the cup come together in 3D as you go.',
@@ -349,7 +341,7 @@ const VIDEOS = [
     title: 'Spin the Wheel 3D', kind: '3D game',
     text: 'The prize wheel as a 3D game, made as an example for etisalat. Spin it, watch it slow down, and see what you win.',
     points: ['Made for etisalat', 'Prizes on the wheel', 'Plays in the browser'] },
-  { file: 'quiz-3d.mp4', poster: 'quiz-3d.jpg',
+  { file: 'quiz-3d.mp4', poster: 'quiz-3d-video.jpg',
     title: '3D Quiz', kind: 'Learning and quiz',
     text: 'A short learning lesson followed by a quiz, on a 3D stage. Learn first, then answer the questions.',
     points: ['Learning lesson', 'Quiz after it', '3D stage'] },
@@ -361,6 +353,10 @@ const VIDEOS = [
     title: 'Christmas Edition', kind: 'Seasonal campaign',
     text: 'A Christmas experience at the North Pole. Santa and his elves, our AI agents, get to know a company, prepare a plan for it, and wrap it as a gift you win in a claw game.',
     points: ['AI agents as elves', 'Claw game for the gift', 'A plan for each company'] },
+  { file: 'chess-3d.mp4', poster: 'chess-3d.jpg',
+    title: 'Chess 3D', kind: 'Sample 3D UX',
+    text: 'A sample of a 3D user experience, built around chess. Play the computer or a friend, turn and zoom the board, and switch between seven themed sets of pieces.',
+    points: ['Seven piece themes', 'Turn and zoom the board', 'Play the computer or a friend'] },
 ];
 
 /* =========================================================
@@ -381,17 +377,21 @@ $('#vgrid').innerHTML = VIDEOS.map((v, i) => `
   </button></li>`).join('');
 
 // Check which video files are really there. Those that are get their play button and length.
-VIDEOS.forEach((v, i) => {
-  const probe = document.createElement('video');
-  probe.preload = 'metadata'; probe.muted = true;
-  probe.addEventListener('loadedmetadata', () => {
-    v.ready = true; v.time = clock(probe.duration);
-    const card = $(`.vcard[data-i="${i}"]`), badge = $('.vtime', card);
-    card.classList.remove('soon'); badge.classList.remove('soon'); badge.textContent = v.time;
-    probe.removeAttribute('src'); probe.load();
+function probe(v, done) {
+  const p = document.createElement('video');
+  p.preload = 'metadata'; p.muted = true;
+  p.addEventListener('loadedmetadata', () => {
+    v.ready = true; v.time = clock(p.duration);
+    if (done) done();
+    p.removeAttribute('src'); p.load();
   }, { once: true });
-  probe.src = 'assets/video/' + v.file;
-});
+  p.src = 'assets/video/' + v.file;
+}
+VIDEOS.forEach((v, i) => probe(v, () => {
+  const card = $(`.vcard[data-i="${i}"]`), badge = $('.vtime', card);
+  card.classList.remove('soon'); badge.classList.remove('soon'); badge.textContent = v.time;
+}));
+probe(CONFIG_VIDEO);
 
 // ----- Videos: the player that opens on top, with the description under it -----
 const box = $('#box'), player = $('#player'), soon = $('#box-soon');
@@ -400,15 +400,15 @@ function stopPlayer() { player.pause(); player.removeAttribute('src'); player.lo
 // If a video file can't be played, show its cover with a message instead of a black box.
 player.addEventListener('error', () => {
   if (!player.getAttribute('src') || !box.open) return;
-  const v = VIDEOS[box.dataset.i];
+  const v = current;
   player.hidden = true; soon.hidden = false;
   soon.classList.toggle('fit', !!v.fit); soon.style.background = v.bg || '';
   $('#box-soon-img').src = 'assets/posters/' + v.poster;
   $('span', soon).textContent = 'This video could not be played';
 });
-function openVideo(i) {
-  const v = VIDEOS[i];
-  box.dataset.i = i;
+let current = null;
+function openVideo(v) {
+  current = v;
   $('span', soon).textContent = 'Video coming soon';
   soon.hidden = !!v.ready; player.hidden = !v.ready;
   if (v.ready) {
@@ -436,7 +436,8 @@ function closeVideo() {
   box.classList.add('closing');
   setTimeout(done, 160);
 }
-$('#vgrid').addEventListener('click', e => { const b = e.target.closest('.vcard'); if (b) openVideo(+b.dataset.i); });
+$('#vgrid').addEventListener('click', e => { const b = e.target.closest('.vcard'); if (b) openVideo(VIDEOS[+b.dataset.i]); });
+$('#config-btn').addEventListener('click', () => openVideo(CONFIG_VIDEO));
 $('#box-close').addEventListener('click', closeVideo);
 box.addEventListener('cancel', e => { e.preventDefault(); closeVideo(); });      // Esc key
 box.addEventListener('click', e => { if (e.target === box) closeVideo(); });     // click outside
