@@ -231,6 +231,7 @@ button { font: inherit; color: inherit; }
 .cstage > li.is-active { transition-delay: 0s, 0s, 0s; visibility: visible; }
 .cstage .vcard { height: 100%; }
 .cstage .vmeta { text-align: center; }
+.cstage img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }   /* so dragging a picture swipes the carousel instead of grabbing the image */
 .cstage .vcard { text-align: center; }
 /* side cards: the picture is dimmed, the words stay bright; only the title shows */
 .cstage .vthumb::after { content: ""; position: absolute; inset: 0; background: rgba(10, 6, 28, .6); transition: opacity .5s ease; pointer-events: none; }
@@ -583,6 +584,7 @@ stage.addEventListener('click', e => {
 // drag or swipe
 let sx = null;
 stage.addEventListener('pointerdown', e => { sx = e.clientX; dragged = false; });
+addEventListener('pointercancel', () => { sx = null; });
 addEventListener('pointerup', e => {
   if (sx === null) return;
   const dx = e.clientX - sx; sx = null;
