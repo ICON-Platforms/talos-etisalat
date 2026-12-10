@@ -181,8 +181,8 @@ button { font: inherit; color: inherit; }
 .wrap > :nth-child(2) { animation-delay: .07s; }
 .vid-head h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 700; margin-bottom: 12px; }
 .vgrid { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; --cols: 3; }   /* 3 per row, a last short row stays centred */
-.vgrid > li { width: calc((100% - (var(--cols) - 1) * 22px) / var(--cols)); }
-.vcard { width: 100%; display: block; text-align: left; padding: 8px 8px 18px; border: 0; border-radius: 24px; cursor: pointer; background: linear-gradient(165deg, var(--surface-2), var(--surface) 65%); box-shadow: inset 0 0 0 1.5px var(--line), 0 30px 60px -40px rgba(0, 0, 0, .9); transition: translate .25s var(--ease-out), box-shadow .25s ease, scale .15s var(--ease-out); }
+.vgrid > li { display: flex; width: calc((100% - (var(--cols) - 1) * 22px) / var(--cols)); }   /* cards in a row share one height */
+.vcard { width: 100%; display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 8px 8px 18px; border: 0; border-radius: 24px; cursor: pointer; background: linear-gradient(165deg, var(--surface-2), var(--surface) 65%); box-shadow: inset 0 0 0 1.5px var(--line), 0 30px 60px -40px rgba(0, 0, 0, .9); transition: translate .25s var(--ease-out), box-shadow .25s ease, scale .15s var(--ease-out); }
 .vcard:active { scale: .98; }
 .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; outline: 1px solid rgba(255, 255, 255, .14); outline-offset: -1px; }
 .vthumb img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--ease-out); }
@@ -364,28 +364,28 @@ const CONFIG_VIDEO = { file: 'game-configuration.mp4', poster: 'game-configurati
 //    fit: true = show the whole cover picture on the "bg" colour, instead of cropping it to fill.
 const VIDEOS = [
   { file: 'carrotz-coffee-maker.mp4', poster: 'carrotz-coffee-maker.jpg',
-    title: 'Coffee Maker', kind: 'Interactive ordering',
-    text: 'Order a coffee interactively. Choose the blend, sugar, milk and extras, and watch the cup come together in 3D as you go.',
+    title: 'Coffee Maker', kind: 'Interactive commerce',
+    text: 'Turn product customization into an engaging 3D experience. Personalize your order and watch your creation come to life in real time.',
     points: ['Interactive order', 'Every choice shows live', '3D cup'] },
   { file: 'spin-the-wheel-3d.mp4', poster: 'spin-the-wheel-3d-video.jpg',
-    title: 'Spin the Wheel 3D', kind: '3D game',
-    text: 'The prize wheel as a 3D game, made as an example for etisalat. Spin it, watch it slow down, and see what you win.',
+    title: 'Spin the Wheel 3D', kind: '3D reward experience',
+    text: 'Bring rewards to life with an immersive 3D prize wheel, designed for branded campaigns, customer engagement and instant wins.',
     points: ['Made for etisalat', 'Prizes on the wheel', 'Plays in the browser'] },
   { file: 'quiz-3d.mp4', poster: 'quiz-3d-video.jpg',
-    title: '3D Quiz', kind: 'Learning and quiz',
-    text: 'A short lesson followed by a quiz, on a 3D stage. Learn first, then answer the questions.',
+    title: '3D Quiz', kind: 'Immersive learning',
+    text: 'Transform learning into an interactive journey, combining immersive 3D environments, educational storytelling and quizzes.',
     points: ['Learning lesson', 'Quiz after it', '3D stage'] },
   { file: 'mythic-map.mp4', poster: 'mythic-map-video.jpg',
-    title: '3D Mythology Map', kind: '3D map',
-    text: 'A 3D map that showcases the mythology of a region, here Magnesia in Greece. Every myth sits on the place where it happened, on real terrain.',
+    title: '3D Discovery Map', kind: 'Interactive exploration',
+    text: 'Bring destinations, stories and points of interest to life through an interactive 3D map built on real-world terrain.',
     points: ['Real terrain', 'Myths on the map', 'Explore in 3D'] },
   { file: 'chess-3d.mp4', poster: 'chess-3d.jpg',
-    title: 'Chess 3D', kind: 'Sample 3D UX',
-    text: 'A sample of a 3D user experience, built around chess. Play the computer or a friend, turn and zoom the board, and switch between seven themed sets of pieces.',
+    title: 'Chess 3D', kind: 'Interactive 3D demo',
+    text: 'A classic chess game reimagined in 3D, as a sample of the interactive experiences we can create. Explore different camera angles, game modes and seven unique visual themes.',
     points: ['Seven piece themes', 'Turn and zoom the board', 'Play the computer or a friend'] },
   { file: 'christmas-edition.mp4', poster: 'christmas-edition.jpg',
-    title: 'Christmas Edition', kind: 'Seasonal campaign',
-    text: 'A Christmas experience at the North Pole. Our AI agents, as Christmas elves, get to know a company, prepare a plan for it, and wrap it as a gift you win in a claw game.',
+    title: 'Christmas Edition', kind: 'AI-powered brand experience',
+    text: 'Discover how AI agents, cinematic storytelling and interactive games come together to create a personalized seasonal experience.',
     points: ['AI agents as elves', 'Claw game for the gift', 'A plan for each company'] },
 ];
 
