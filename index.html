@@ -310,7 +310,7 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
     <div class="box-soon" id="box-soon" hidden><img id="box-soon-img" src="" alt=""><span>Video coming soon</span></div>
   </div>
   <div class="box-foot">
-    <div><small id="box-meta"></small><h2 id="box-title"></h2><p id="box-text"></p><ul class="box-points" id="box-points" aria-label="In this video"></ul></div>
+    <div><small id="box-meta"></small><h2 id="box-title"></h2><p id="box-text"></p></div>
     <button class="box-close" id="box-close" type="button">Close</button>
   </div>
 </dialog>
@@ -421,7 +421,6 @@ function openVideo(v) {
   $('#box-meta').textContent = v.kind + (v.time ? ' · ' + v.time : '');
   $('#box-title').textContent = v.title;
   $('#box-text').textContent = v.text;
-  $('#box-points').innerHTML = (v.points || []).map(t => `<li>${t}</li>`).join('');
   box.classList.remove('closing');
   box.showModal();
   (v.ready ? player : $('#box-close')).focus();
