@@ -179,6 +179,9 @@ button { font: inherit; color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px) 80px; }
 .wrap > * { animation: rise .6s var(--ease-out) both; }
 .wrap > :nth-child(2) { animation-delay: .07s; }
+.vid-head { text-align: center; }
+.vid-head .lead { max-width: none; margin-inline: auto; }
+@media (min-width: 701px) { .vid-head .lead { white-space: nowrap; } }
 .vid-head h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 700; margin-bottom: 12px; }
 /* second half in the same red as the home headline; large bold text, 3:1+ even on the purple glow */
 .vid-head h1 em { font-style: normal; background: linear-gradient(100deg, #FF6B6B 5%, #FF4D4D 50%, #F0382D 95%); -webkit-background-clip: text; background-clip: text; color: #FF4D4D; -webkit-text-fill-color: transparent; }
@@ -374,7 +377,7 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
   <div class="wrap" style="padding-top: 8px">
     <div class="vid-head">
       <h1 id="h-videos" tabindex="-1"><span>Experience</span> <em>what’s possible.</em></h1>
-      <p class="lead">Explore a selection of interactive experiences, showcasing the possibilities of 3D technology, AI and gamification.</p>
+      <p class="lead">Explore 3D, AI and gamification in action.</p>
     </div>
     <section class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Showcase videos">
       <ul class="cstage" id="vgrid"></ul>
