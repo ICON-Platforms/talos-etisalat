@@ -395,7 +395,6 @@ probe(CONFIG_VIDEO);
 
 // ----- Videos: the player that opens on top, with the description under it -----
 const box = $('#box'), player = $('#player'), soon = $('#box-soon');
-player.muted = true;   // videos start muted; the viewer can turn the sound on in the player
 function stopPlayer() { player.pause(); player.removeAttribute('src'); player.load(); }
 // If a video file can't be played, show its cover with a message instead of a black box.
 player.addEventListener('error', () => {
