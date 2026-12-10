@@ -338,8 +338,8 @@ dialog.box.closing::backdrop { animation: fade-out .16s ease-out both; }
   </header>
   <div class="wrap">
     <div class="vid-head">
-      <h1 id="h-videos" tabindex="-1"><span>Beyond Games.</span> <em>Beyond Expectations.</em></h1>
-      <p class="lead">Discover how we combine 3D technology, AI and gamification to create next-generation digital experiences.</p>
+      <h1 id="h-videos" tabindex="-1"><span>Experience</span> <em>what’s possible.</em></h1>
+      <p class="lead">Explore a selection of interactive experiences, showcasing the possibilities of 3D technology, AI and gamification.</p>
     </div>
     <ul class="vgrid" id="vgrid"></ul>
   </div>
@@ -582,7 +582,7 @@ addEventListener('resize', () => { if (!hero.hidden) { sizeWaves(); drawWaves(wa
 
 // ----- Moving between the two pages -----
 const VIEWS = ['home', 'videos'];
-const TITLES = { home: 'Game Showcase for etisalat · TALOS MaiND', videos: 'Beyond Games · TALOS MaiND' };
+const TITLES = { home: 'Game Showcase for etisalat · TALOS MaiND', videos: 'Experience what’s possible · TALOS MaiND' };
 let first = true;
 function route() {
   const name = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
