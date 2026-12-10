@@ -417,7 +417,7 @@ $('#vgrid').innerHTML = VIDEOS.map((v, i) => `
   <li><button class="vcard soon" type="button" data-i="${i}" aria-haspopup="dialog">
     <span class="vthumb${v.fit ? ' fit' : ''}"${v.bg ? ` style="background:${v.bg}"` : ''}><img src="assets/posters/${v.poster}" alt="" loading="lazy">
       <span class="vplay" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5Z" fill="currentColor"/></svg></span>
-      <span class="vwatch" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5Z" fill="currentColor"/></svg>Watch experience</span>
+      <span class="vwatch" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M6 3.5v17l15-8.5Z" fill="currentColor"/></svg>Watch demo</span>
       <span class="vtime soon">Coming soon</span></span>
     <span class="vmeta"><small>${v.kind}</small><b>${v.title}</b><span>${v.text}</span></span>
   </button></li>`).join('');
